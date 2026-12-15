@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Panel Hunt — spot the difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>Twin Panel Hunt</h1>
+      <p id="level-name">Harbor Dawn</p>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-label">Found</span><strong id="found-count">0 / 5</strong></div>
+      <div class="stat"><span class="stat-label">Remaining</span><strong id="remaining-count">5</strong></div>
+      <div class="stat"><span class="stat-label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="stat-label">Combo</span><strong id="combo">x1</strong></div>
+      <div class="stat"><span class="stat-label">Time</span><strong id="timer">2:30</strong></div>
+    </div>
+    <div class="hud-actions">
+      <button id="hint-btn" type="button">Hint <span id="hints-left">3</span></button>
+      <button id="restart-btn" type="button">Restart</button>
+      <button id="map-btn" type="button">Levels</button>
+    </div>
+  </header>
+
+  <div id="timer-bar-wrap"><div id="timer-bar"></div></div>
+  <div id="progress-dots" aria-label="Differences found"></div>
+  <p id="message" role="status">Click a difference on either picture.</p>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="640" height="480"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="640" height="480"></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+  </section>
+
+  <footer id="help">
+    <span>Mouse: click a difference</span>
+    <span>H: hint</span>
+    <span>R: restart</span>
+    <span>Wrong clicks cost 5 seconds</span>
+    <span>Fast finds build your combo</span>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <h2 id="overlay-title">Level complete</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stars"></div>
+      <div id="level-grid"></div>
+      <div id="overlay-actions">
+        <button id="overlay-primary" type="button">Next level</button>
+        <button id="overlay-secondary" type="button">Replay</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
